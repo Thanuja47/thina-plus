@@ -3,14 +3,14 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { TIERS, DEMO_USERS } from '@/data/mockData';
 
-const triggerConfetti = (options: any) => {
+const triggerConfetti = (options: Record<string, unknown>) => {
   if (typeof window !== 'undefined') {
     import('canvas-confetti')
-      ? import('canvas-confetti').then((m) => {
-          const confettiFn = m.default || m;
-          confettiFn(options);
-        }).catch(() => {})
-      : null;
+      .then((m) => {
+        const confettiFn = m.default;
+        confettiFn(options as Parameters<typeof confettiFn>[0]);
+      })
+      .catch(() => {});
   }
 };
 
